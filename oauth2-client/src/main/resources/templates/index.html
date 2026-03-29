@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Connexion sécurisée</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="landing-page">
+<div class="page-shell">
+    <section class="hero-card">
+        <div class="hero-text">
+            <span class="badge">OAuth2 • Spring Security • Google</span>
+            <h1>Accès rapide à votre espace personnel</h1>
+            <p>
+                Cette application démontre une authentification Google avec une interface plus moderne,
+                structurée et facile à présenter dans un TP.
+            </p>
+
+            <div class="feature-list">
+                <div class="feature-item">
+                    <strong>Connexion sécurisée</strong>
+                    <span>Authentification via le compte Google</span>
+                </div>
+                <div class="feature-item">
+                    <strong>Profil personnalisé</strong>
+                    <span>Affichage des principales informations du compte</span>
+                </div>
+                <div class="feature-item">
+                    <strong>Interface repensée</strong>
+                    <span>Disposition différente pour éviter la ressemblance</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-panel">
+            <div class="mini-card">
+                <h2>Commencer</h2>
+                <p>Connecte-toi avec Google pour accéder directement à la page profil.</p>
+                <a class="primary-btn" href="/oauth2/authorization/google">Continuer avec Google</a>
+                <p class="helper-text">Après connexion, tu seras redirigé vers <strong>/profile</strong>.</p>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

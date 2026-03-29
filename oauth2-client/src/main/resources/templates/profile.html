@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil utilisateur</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="profile-page">
+<div class="page-shell">
+    <section class="profile-layout">
+        <aside class="profile-sidebar">
+            <img class="avatar" th:src="${picture}" alt="Photo de profil">
+            <h1 th:text="${name}">Nom utilisateur</h1>
+            <p class="muted" th:text="${email}">email@example.com</p>
+
+            <div class="status-box" th:classappend="${profileComplete} ? ' success' : ' warning'">
+                <span th:text="${profileComplete} ? 'Profil chargé avec succès' : 'Informations partielles'">
+                    Profil chargé avec succès
+                </span>
+            </div>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="secondary-btn">Se déconnecter</button>
+            </form>
+        </aside>
+
+        <main class="profile-content">
+            <div class="content-card">
+                <h2>Résumé du compte</h2>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <span class="info-label">Nom complet</span>
+                        <strong th:text="${name}">Nom complet</strong>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">Prénom</span>
+                        <strong th:text="${givenName}">Prénom</strong>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">Adresse email</span>
+                        <strong th:text="${email}">Adresse email</strong>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">Langue / locale</span>
+                        <strong th:text="${locale}">Locale</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card accent-card">
+                <h2>À propos de cette page</h2>
+                <p>
+                    L’ancienne version affichait une structure très simple. Cette version adopte une mise en page
+                    différente avec une barre latérale, des cartes d’information et un style visuel plus travaillé.
+                </p>
+            </div>
+        </main>
+    </section>
+</div>
+</body>
+</html>
